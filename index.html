@@ -3,35 +3,344 @@
 
     <head>
           <!-- Favicon -->
-        <link rel="apple-touch-icon" sizes="180x180" href="images
-        /apple-touch-icon.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
         <link rel="manifest" href="images/site.webmanifest">
 
-        <title>Camren Ifeacho's Website</title>
+        <title>Camren Ifeacho's | Personal Website</title>
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        <!--Stylesheet-->
-        <link rel="stylesheet" href="styles/default.ss">
-        
+
+        <!--Google Fonts: Cormorant Garamond and Plus Jakarta Sans-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+        <!--Embedded CSS-->
+        <style> 
+                /* =========================================
+        1. Color Palette & Typography Variables
+        ========================================= */
+        :root {
+        --bg-primary: #F2EAE4;       /* Warm off-white / soft beige */
+        --bg-surface: #FFFFFF;       /* Crisp white for cards/bars */
+        --blob-color: #E3D6CC;       /* Muted taupe for organic shapes */
+        --text-primary: #1A1817;     /* Deep charcoal-black */
+        --text-secondary: #6E655F;   /* Warm muted brown-gray */
+        --text-muted: #9E948D;       /* Light taupe for eyebrows/labels */
+        --accent-sand: #D9C3A3;      /* Secondary button / highlight */
+        --accent-terracotta: #BA8470;/* Primary button / warm accent */
+        --border-subtle: rgba(26, 24, 23, 0.08);
+
+        --font-serif: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* =========================================
+        2. Reset & Base Styling
+        ========================================= */
+        *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        }
+
+        html {
+        scroll-behavior: smooth;
+        }
+
+        body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        }
+
+        /* =========================================
+        3. Organic Background Shapes (Blobs)
+        ========================================= */
+        body::before,
+        body::after {
+        content: "";
+        position: fixed;
+        border-radius: 52% 48% 43% 57% / 56% 42% 58% 44%;
+        background-color: var(--blob-color);
+        opacity: 0.65;
+        z-index: -1;
+        pointer-events: none;
+        }
+
+        /* Large top-right organic circle */
+        body::before {
+        width: 440px;
+        height: 440px;
+        top: 40px;
+        right: 6%;
+        }
+
+        /* Subtle bottom-left organic circle */
+        body::after {
+        width: 140px;
+        height: 140px;
+        bottom: 110px;
+        left: -30px;
+        }
+
+        /* =========================================
+        4. Navigation Bar
+        ========================================= */
+        header {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        }
+
+        .brand {
+        font-family: var(--font-serif);
+        font-size: 1.45rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        }
+
+        nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2.25rem;
+        }
+
+        nav a {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+        color: var(--text-primary);
+        }
+
+        /* =========================================
+        5. Hero & Content Sections
+        ========================================= */
+        main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        }
+
+        .hero {
+        min-height: 75vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4rem 0;
+        }
+
+        .eyebrow {
+        font-size: 0.72rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--text-muted);
+        margin-bottom: 1.25rem;
+        }
+
+        h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(3.25rem, 6.5vw, 5.5rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        max-width: 14ch;
+        margin-bottom: 1.75rem;
+        }
+
+        .hero p {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        max-width: 38ch;
+        margin-bottom: 3rem;
+        }
+
+        /* Wavy scroll indicator */
+        .scroll-prompt {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--text-muted);
+        text-decoration: none;
+        }
+
+        .scroll-prompt::before {
+        content: "∿∿∿∿";
+        letter-spacing: -2px;
+        font-size: 1rem;
+        color: var(--blob-color);
+        }
+
+        /* =========================================
+        6. Section Layouts & Cards
+        ========================================= */
+        section {
+        padding: 5rem 0;
+        border-top: 1px solid var(--border-subtle);
+        }
+
+        h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 400;
+        line-height: 1.15;
+        margin-bottom: 1rem;
+        }
+
+        .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2.5rem;
+        }
+
+        .card {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 1.75rem;
+        transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.75);
+        }
+
+        /* =========================================
+        7. Buttons & Links
+        ========================================= */
+        .btn {
+        display: inline-block;
+        padding: 0.65rem 1.35rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: opacity 0.2s ease;
+        }
+
+        .btn-primary {
+        background-color: var(--accent-terracotta);
+        color: #FFFFFF;
+        }
+
+        .btn-secondary {
+        background-color: var(--accent-sand);
+        color: var(--text-primary);
+        }
+
+        .btn:hover {
+        opacity: 0.88;
+        }
+
+        /* =========================================
+        8. Responsive Adjustments
+        ========================================= */
+        @media (max-width: 768px) {
+        header, main {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        body::before {
+            width: 280px;
+            height: 280px;
+            right: -60px;
+        }
+
+        footer{
+            text-align: center;
+            font-family: var(--font-sans);
+        }
+    }
+        </style>
         <!--Vicunadator-->
         <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
     </head>
     <body>
-       <h1>Camren Ifeacho's Website</h1>
-        <p>Yo, it's Camren, and <b><i>this</i></b> is the root of my website!</p>
-        <a href="itis3135/">Click to go to my ITIS3135 Site</a>
-         <nav id="secondary-menu">
+        <header>
+        <a href="#" class="brand">Your Name</a>
+            <nav>
             <ul>
-                <li><a href="itis3135/hobby/index.html">Hobby</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="https://webpages.charlotte.edu/cifeacho/itis3135/hobby/index.html">Hobby</a></li>
             </ul>
-        </nav>
+            </nav>
+`       </header>
+        <main> 
+            <!-- Hero Section -->
+            <div class="hero">
+            <span class="eyebrow">Personal Site</span>
+            <h1>Camren Ifeacho's Personal Website</h1>
+            <p>welcome to my personal website :)</p>
+            <a href="#about" class="scroll-prompt">Scroll to explore</a>
+            </div>
+
+            <section id="about">
+            <span class="eyebrow">A Little About Me</span>
+            <h2>Hello, I'm a creative student & builder.</h2>
+            <p>Write a short, candid bio here.</p>
+            </section>
+
+            <section id="work">
+            <span class="eyebrow">Things I've Made</span>
+            <div class="grid">
+                <article class="card">
+                <span class="eyebrow">Photography</span>
+                <h2>Project One</h2>
+                <p>Short description of your project.</p>
+                </article>
+                <article class="card">
+                <span class="eyebrow">Web Dev</span>
+                <h2>Project Two</h2>
+                <p>Short description of your project.</p>
+                </article>
+            </div>
+            </section>
+        </main>
 
         <footer>
             <p> 
-                Designed by Ifeacho Enterprises &copy;2026
+                Designed by<a href="https://ifeachowebdesigns.co/">Ifeacho Web Solutions</a> &copy;2026
             </p>
+
+             <!-- IDs are required for the validation script to dynamically update validator URLs -->
+            <a href="https://validator.w3.org/check?uri=referer" id="validation_link_html">
+            <img style="border:0;width:88px;height:31px" src="https://mytienhoang.github.io/itis3135/z_archives/html_validation.png" alt="Valid HTML!">s
+            </a>
+            <!-- IDs are required for the validation script to dynamically update validator URLs -->
+            <a href="https://jigsaw.w3.org/css-validator/check/referer" id="validation_link_css">
+            <!-- Inline styles are used to preserve the official W3C validator badge dimensions -->
+            <img style="border:0;width:88px;height:31px" src="https://jigsaw.w3.org/css-validator/images/vcss" alt="Valid CSS!">
+            </a>
         </footer>
         <!--Accumulus-->
         <script src = "https://divonbriesen.github.io/teaching/tools/standards-check.js"></script>
