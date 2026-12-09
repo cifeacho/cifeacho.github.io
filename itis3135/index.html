@@ -21,48 +21,21 @@
         <script src = "https://divonbriesen.github.io/teaching/tools/standards-check.js"></script>
     </head>
     <body>
-        <header> 
-            <h1>CAMREN IFEACHO'S COURAGEOUS IGUANA | ITIS3135</h1>
-            <nav> 
-                <a href="index.html">Home</a> |
-                <a href="introduction.html">Introduction</a> |
-                <a href="contract.html">Contract</a> |
-            </nav>
-            <nav> 
-                <a href="hobby/index.html">Hobby</a> |
-                <a href="about.html">About</a>
-            </nav>
-        </header>
+       
+        <!-- This div is required so JavaScript can dynamically load the shared header component -->
+        <!--This id is required for the header component-->
+        <div id="header-placeholder"></div>
+
         <main> 
-            <h2>Homepage</h2>
+            <h2>Home</h2>
             <p>Welcome to my ITIS3135 homepage! This is a simple page to showcase my work in the course.</p>
         </main>
-        <footer> 
-            <p> 
-                Designed by <a href="https://ifeachowebdesigns.com/">Ifeacho Web Solutions</a> &copy;2026 | Certified in Responsive Web Design
-            </p>
-            <p>
-            <a href ="https://webpages.charlotte.edu/cifeacho/">CLT Web</a> |
-            <a href ="https://cifeacho.github.io/itis3135/">GitHub.io</a> |
-            <a href ="https://github.com/cifeacho">GitHub</a> |
-            <a href ="https://www.freecodecamp.org/cifeacho">freeCodeCamp</a> |
-            <a href ="https://www.codecademy.com/profiles/CIfeacho">Codecademy</a> |
-            <a href ="http://www.linkedin.com/in/camren-ifeacho-4806422a2">LinkedIn</a> |
-            </p>
+        
+        <!-- This div is required so JavaScript can dynamically load the shared footer component -->
+        <!--This id is required for the footer component-->
+        <div id="footer-placeholder"></div>
 
-            <!-- IDs are required for the validation script to dynamically update validator URLs -->
-            <a href="https://validator.w3.org/check?uri=referer" id="validation_link_html">
-            <img style="border:0;width:88px;height:31px" src="https://mytienhoang.github.io/itis3135/z_archives/html_validation.png" alt="Valid HTML!">s
-            </a>
-            <!-- IDs are required for the validation script to dynamically update validator URLs -->
-            <a href="https://jigsaw.w3.org/css-validator/check/referer" id="validation_link_css">
-            <!-- Inline styles are used to preserve the official W3C validator badge dimensions -->
-            <img style="border:0;width:88px;height:31px" src="https://jigsaw.w3.org/css-validator/images/vcss" alt="Valid CSS!">
-            </a>
+        <script src="scripts/include_components.js"></script>
 
-            <script>
-                document.getElementById("validation_link_html").setAttribute("href","https://validator.w3.org/check?uri=" + location.href);
-            </script>
-        </footer>
     </body>
 </html>
